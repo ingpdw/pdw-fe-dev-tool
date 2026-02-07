@@ -1,24 +1,58 @@
-# Claude FE Marketplace
+# pdw-fe-dev-tool
 
-React/Next.js/TypeScript 프론트엔드 개발을 위한 Claude Code 플러그인 마켓플레이스입니다.
+React/Next.js/TypeScript 프론트엔드 개발을 위한 [Claude Code](https://claude.com/claude-code) 플러그인 마켓플레이스입니다.
+
+코드 리뷰, 스캐폴딩, 리팩토링, 테스트 생성, 접근성 검사, 성능 최적화, 마이그레이션 가이드 등 8개의 전문 스킬을 제공합니다.
 
 ## 설치 방법
 
-```bash
-# 마켓플레이스 추가
-/plugin marketplace add ingpdw/claude-fe-marketplace
+### 1. 마켓플레이스 추가
 
-# 플러그인 설치
-/plugin install pdw-fe-dev-tools@claude-fe-marketplace
+Claude Code에서 아래 명령어를 실행하여 마켓플레이스를 등록합니다.
+
+```shell
+/plugin marketplace add ingpdw/pdw-fe-dev-tool
 ```
 
-## 포함된 플러그인
+### 2. 플러그인 설치
 
-### pdw-fe-dev-tools
+마켓플레이스에서 플러그인을 설치합니다.
 
-React, Next.js 16+, TypeScript, shadcn/ui, Vite, Vitest 기반 FE 개발 종합 도구 플러그인
+```shell
+/plugin install pdw-fe-dev-tools@pdw-fe-dev-tool
+```
 
-#### 스킬 목록
+### 3. 설치 확인
+
+설치된 플러그인 목록에서 확인합니다.
+
+```shell
+/plugin list
+```
+
+### 업데이트
+
+마켓플레이스와 플러그인을 최신 버전으로 업데이트합니다.
+
+```shell
+# 마켓플레이스 업데이트
+/plugin marketplace update
+
+# 플러그인 업데이트
+/plugin update pdw-fe-dev-tools@pdw-fe-dev-tool
+```
+
+### 제거
+
+```shell
+# 플러그인 제거
+/plugin uninstall pdw-fe-dev-tools@pdw-fe-dev-tool
+
+# 마켓플레이스 제거
+/plugin marketplace remove pdw-fe-dev-tool
+```
+
+## 스킬 목록
 
 | 스킬 | 명령어 | 설명 |
 |------|--------|------|
@@ -29,42 +63,160 @@ React, Next.js 16+, TypeScript, shadcn/ui, Vite, Vitest 기반 FE 개발 종합 
 | 접근성 검사 | `/pdw-fe-dev-tools:fe-a11y` | WCAG 2.1 AA 기준 웹 접근성 검사 및 수정 가이드 |
 | 성능 최적화 | `/pdw-fe-dev-tools:fe-perf` | 번들 사이즈, 렌더링, 코드 분할, SSR/SSG 최적화 |
 | 마이그레이션 | `/pdw-fe-dev-tools:fe-migrate` | Pages→App Router, JS→TS, CRA→Vite, Jest→Vitest 등 |
-| 기술스택 컨벤션 | (자동 참조) | React/Next.js/TypeScript/shadcn/ui 프로젝트 컨벤션 가이드 |
-
-## 기술스택
-
-- **UI**: React 19+, Next.js 16+ (App Router)
-- **언어**: TypeScript 5+ (strict mode)
-- **컴포넌트**: shadcn/ui + Radix UI
-- **스타일링**: Tailwind CSS v4
-- **빌드**: Vite
-- **테스트**: Vitest + React Testing Library
-- **상태 관리**: Zustand, TanStack Query
-- **폼**: React Hook Form + Zod
+| 기술스택 컨벤션 | `/pdw-fe-dev-tools:fe-stack` | React/Next.js/TypeScript/shadcn/ui 프로젝트 컨벤션 가이드 |
 
 ## 사용 예시
 
-```bash
-# 컴포넌트 스캐폴딩
-/pdw-fe-dev-tools:fe-scaffold component UserProfile
+### 코드 리뷰
 
-# 코드 리뷰
+```shell
+# 특정 파일 리뷰
 /pdw-fe-dev-tools:fe-code-review src/components/Dashboard.tsx
 
-# 테스트 생성
+# 디렉토리 전체 리뷰
+/pdw-fe-dev-tools:fe-code-review src/components/
+```
+
+### 스캐폴딩
+
+```shell
+# 컴포넌트 생성
+/pdw-fe-dev-tools:fe-scaffold component UserProfile
+
+# 페이지 생성
+/pdw-fe-dev-tools:fe-scaffold page dashboard
+
+# API 라우트 생성
+/pdw-fe-dev-tools:fe-scaffold api users
+
+# 커스텀 훅 생성
+/pdw-fe-dev-tools:fe-scaffold hook useAuth
+
+# Zustand 스토어 생성
+/pdw-fe-dev-tools:fe-scaffold store auth
+
+# React Hook Form + Zod 폼 생성
+/pdw-fe-dev-tools:fe-scaffold form login
+```
+
+### 테스트 생성
+
+```shell
+# 컴포넌트 테스트
+/pdw-fe-dev-tools:fe-test src/components/Button.tsx
+
+# 훅 테스트
 /pdw-fe-dev-tools:fe-test src/hooks/useAuth.ts
 
-# 리팩토링
+# 유틸리티 테스트
+/pdw-fe-dev-tools:fe-test src/lib/utils.ts
+```
+
+### 리팩토링
+
+```shell
+# 컴포넌트 리팩토링
 /pdw-fe-dev-tools:fe-refactor src/components/ProductList.tsx
+```
 
-# 접근성 검사
+### 접근성 검사
+
+```shell
+# 컴포넌트 접근성 검사
 /pdw-fe-dev-tools:fe-a11y src/components/Modal.tsx
+```
 
-# 성능 분석
+### 성능 분석
+
+```shell
+# 번들 사이즈 분석
 /pdw-fe-dev-tools:fe-perf bundle
 
-# 마이그레이션
+# 렌더링 최적화
+/pdw-fe-dev-tools:fe-perf rendering
+
+# 전체 성능 분석
+/pdw-fe-dev-tools:fe-perf
+```
+
+### 마이그레이션
+
+```shell
+# Jest → Vitest 마이그레이션
 /pdw-fe-dev-tools:fe-migrate jest vitest
+
+# Pages Router → App Router 마이그레이션
+/pdw-fe-dev-tools:fe-migrate pages app
+
+# JavaScript → TypeScript 마이그레이션
+/pdw-fe-dev-tools:fe-migrate js ts
+```
+
+## 기술스택
+
+이 플러그인은 다음 기술스택을 기반으로 컨벤션과 가이드를 제공합니다.
+
+| 분류 | 기술 |
+|------|------|
+| **UI 프레임워크** | React 19+, Next.js 16+ (App Router) |
+| **언어** | TypeScript 5+ (strict mode) |
+| **컴포넌트** | shadcn/ui + Radix UI |
+| **스타일링** | Tailwind CSS v4 |
+| **빌드 도구** | Vite |
+| **테스트** | Vitest + React Testing Library |
+| **상태 관리** | Zustand, TanStack Query |
+| **폼** | React Hook Form + Zod |
+| **패키지 매니저** | pnpm |
+
+## 프로젝트 구조
+
+```
+pdw-fe-dev-tool/
+├── .claude-plugin/
+│   └── marketplace.json          # 마켓플레이스 정의
+├── plugins/
+│   └── pdw-fe-dev-tools/
+│       ├── .claude-plugin/
+│       │   └── plugin.json       # 플러그인 매니페스트
+│       └── skills/
+│           ├── fe-a11y/          # 접근성 검사 스킬
+│           │   └── SKILL.md
+│           ├── fe-code-review/   # 코드 리뷰 스킬
+│           │   └── SKILL.md
+│           ├── fe-migrate/       # 마이그레이션 스킬
+│           │   └── SKILL.md
+│           ├── fe-perf/          # 성능 최적화 스킬
+│           │   └── SKILL.md
+│           ├── fe-refactor/      # 리팩토링 스킬
+│           │   └── SKILL.md
+│           ├── fe-scaffold/      # 스캐폴딩 스킬
+│           │   └── SKILL.md
+│           ├── fe-stack/         # 기술스택 컨벤션 스킬
+│           │   └── SKILL.md
+│           └── fe-test/          # 테스트 생성 스킬
+│               └── SKILL.md
+├── LICENSE
+└── README.md
+```
+
+## 팀 프로젝트에서 사용
+
+프로젝트의 `.claude/settings.json`에 아래 설정을 추가하면, 팀원들이 프로젝트 폴더를 신뢰할 때 마켓플레이스가 자동으로 등록됩니다.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "pdw-fe-dev-tool": {
+      "source": {
+        "source": "github",
+        "repo": "ingpdw/pdw-fe-dev-tool"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "pdw-fe-dev-tools@pdw-fe-dev-tool": true
+  }
+}
 ```
 
 ## 라이선스

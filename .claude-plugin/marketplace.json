@@ -1,7 +1,8 @@
 {
-  "name": "claude-fe-marketplace",
+  "name": "pdw-fe-dev-tool",
   "owner": {
-    "name": "ingpdw"
+    "name": "ingpdw",
+    "email": "ingpdw@gmail.com"
   },
   "metadata": {
     "description": "React/Next.js/TypeScript 프론트엔드 개발을 위한 Claude Code 플러그인 마켓플레이스",
@@ -11,12 +12,14 @@
   "plugins": [
     {
       "name": "pdw-fe-dev-tools",
-      "source": "./plugins/pdw-fe-dev-tools",
+      "source": "pdw-fe-dev-tools",
       "description": "React, Next.js 16+, TypeScript, shadcn/ui, Vite, Vitest 기반 FE 개발 종합 도구 플러그인",
       "version": "1.0.0",
       "author": {
         "name": "ingpdw"
       },
+      "homepage": "https://github.com/ingpdw/pdw-fe-dev-tool",
+      "repository": "https://github.com/ingpdw/pdw-fe-dev-tool",
       "license": "MIT",
       "keywords": ["react", "nextjs", "typescript", "shadcn", "vite", "vitest", "frontend"],
       "category": "development",

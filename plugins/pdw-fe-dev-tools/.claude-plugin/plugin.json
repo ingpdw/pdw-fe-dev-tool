@@ -5,6 +5,8 @@
   "author": {
     "name": "ingpdw"
   },
+  "homepage": "https://github.com/ingpdw/pdw-fe-dev-tool",
+  "repository": "https://github.com/ingpdw/pdw-fe-dev-tool",
   "license": "MIT",
   "keywords": ["react", "nextjs", "typescript", "shadcn-ui", "vite", "vitest", "frontend"]
 }
