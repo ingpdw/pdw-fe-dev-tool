@@ -10,8 +10,8 @@
   },
   "plugins": [
     {
-      "name": "fe-dev-tools",
-      "source": "./plugins/fe-dev-tools",
+      "name": "pdw-fe-dev-tools",
+      "source": "./plugins/pdw-fe-dev-tools",
       "description": "React, Next.js 16+, TypeScript, shadcn/ui, Vite, Vitest 기반 FE 개발 종합 도구 플러그인",
       "version": "1.0.0",
       "author": {
