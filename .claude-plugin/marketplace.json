@@ -1,0 +1,26 @@
+{
+  "name": "claude-fe-marketplace",
+  "owner": {
+    "name": "ingpdw"
+  },
+  "metadata": {
+    "description": "React/Next.js/TypeScript 프론트엔드 개발을 위한 Claude Code 플러그인 마켓플레이스",
+    "version": "1.0.0",
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "fe-dev-tools",
+      "source": "./plugins/fe-dev-tools",
+      "description": "React, Next.js 16+, TypeScript, shadcn/ui, Vite, Vitest 기반 FE 개발 종합 도구 플러그인",
+      "version": "1.0.0",
+      "author": {
+        "name": "ingpdw"
+      },
+      "license": "MIT",
+      "keywords": ["react", "nextjs", "typescript", "shadcn", "vite", "vitest", "frontend"],
+      "category": "development",
+      "tags": ["code-review", "scaffold", "refactor", "test", "a11y", "performance", "migration"]
+    }
+  ]
+}
