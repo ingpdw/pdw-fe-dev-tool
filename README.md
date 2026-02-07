@@ -2,7 +2,7 @@
 
 React/Next.js/TypeScript 프론트엔드 개발을 위한 [Claude Code](https://claude.com/claude-code) 플러그인 마켓플레이스입니다.
 
-코드 리뷰, 스캐폴딩, 리팩토링, 테스트 생성, 접근성 검사, 성능 최적화, 마이그레이션 가이드 등 8개의 전문 스킬을 제공합니다.
+코드 리뷰, 스캐폴딩, 리팩토링, 테스트 생성, 접근성 검사, 성능 최적화, 마이그레이션 가이드, API 통합, 디버깅, SEO, 다국어 등 12개의 전문 스킬을 제공합니다.
 
 ## 설치 방법
 
@@ -63,6 +63,10 @@ Claude Code에서 아래 명령어를 실행하여 마켓플레이스를 등록�
 | 접근성 검사 | `/pdw-fe-dev-tools:fe-a11y` | WCAG 2.1 AA 기준 웹 접근성 검사 및 수정 가이드 |
 | 성능 최적화 | `/pdw-fe-dev-tools:fe-perf` | 번들 사이즈, 렌더링, 코드 분할, SSR/SSG 최적화 |
 | 마이그레이션 | `/pdw-fe-dev-tools:fe-migrate` | Pages→App Router, JS→TS, CRA→Vite, Jest→Vitest 등 |
+| API 통합 | `/pdw-fe-dev-tools:fe-api` | TanStack Query, fetch 패턴, Server Actions, 타입 안전한 API |
+| 디버깅 | `/pdw-fe-dev-tools:fe-debug` | Error Boundary, 에러 진단, React/Next.js 트러블슈팅 |
+| SEO 최적화 | `/pdw-fe-dev-tools:fe-seo` | Metadata API, Open Graph, JSON-LD, sitemap, OG 이미지 |
+| 다국어 (i18n) | `/pdw-fe-dev-tools:fe-i18n` | next-intl 기반 번역, 로케일 라우팅, 날짜/숫자 포맷 |
 | 기술스택 컨벤션 | `/pdw-fe-dev-tools:fe-stack` | React/Next.js/TypeScript/shadcn/ui 프로젝트 컨벤션 가이드 |
 
 ## 사용 예시
@@ -152,6 +156,58 @@ Claude Code에서 아래 명령어를 실행하여 마켓플레이스를 등록�
 /pdw-fe-dev-tools:fe-migrate js ts
 ```
 
+### API 통합
+
+```shell
+# TanStack Query 훅 생성
+/pdw-fe-dev-tools:fe-api query users
+
+# Server Action 생성
+/pdw-fe-dev-tools:fe-api server-action
+
+# API 클라이언트 설계
+/pdw-fe-dev-tools:fe-api src/lib/api.ts
+```
+
+### 디버깅
+
+```shell
+# 에러 메시지로 진단
+/pdw-fe-dev-tools:fe-debug "Hydration mismatch"
+
+# 파일 에러 분석
+/pdw-fe-dev-tools:fe-debug src/components/App.tsx
+```
+
+### SEO 최적화
+
+```shell
+# 전체 SEO 점검
+/pdw-fe-dev-tools:fe-seo
+
+# 사이트맵 생성
+/pdw-fe-dev-tools:fe-seo sitemap
+
+# 동적 OG 이미지 생성
+/pdw-fe-dev-tools:fe-seo og-image
+
+# 페이지별 메타데이터 최적화
+/pdw-fe-dev-tools:fe-seo src/app/blog/[slug]/page.tsx
+```
+
+### 다국어 (i18n)
+
+```shell
+# next-intl 초기 설정
+/pdw-fe-dev-tools:fe-i18n setup
+
+# 페이지에 번역 적용
+/pdw-fe-dev-tools:fe-i18n src/app/page.tsx
+
+# 새 언어 추가
+/pdw-fe-dev-tools:fe-i18n add-locale ja
+```
+
 ## 기술스택
 
 이 플러그인은 다음 기술스택을 기반으로 컨벤션과 가이드를 제공합니다.
@@ -181,7 +237,13 @@ pdw-fe-dev-tool/
 │       └── skills/
 │           ├── fe-a11y/          # 접근성 검사 스킬
 │           │   └── SKILL.md
+│           ├── fe-api/           # API 통합 스킬
+│           │   └── SKILL.md
 │           ├── fe-code-review/   # 코드 리뷰 스킬
+│           │   └── SKILL.md
+│           ├── fe-debug/         # 디버깅 스킬
+│           │   └── SKILL.md
+│           ├── fe-i18n/          # 다국어 스킬
 │           │   └── SKILL.md
 │           ├── fe-migrate/       # 마이그레이션 스킬
 │           │   └── SKILL.md
@@ -190,6 +252,8 @@ pdw-fe-dev-tool/
 │           ├── fe-refactor/      # 리팩토링 스킬
 │           │   └── SKILL.md
 │           ├── fe-scaffold/      # 스캐폴딩 스킬
+│           │   └── SKILL.md
+│           ├── fe-seo/           # SEO 최적화 스킬
 │           │   └── SKILL.md
 │           ├── fe-stack/         # 기술스택 컨벤션 스킬
 │           │   └── SKILL.md
